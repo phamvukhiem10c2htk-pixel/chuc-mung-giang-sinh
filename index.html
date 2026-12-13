@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251f">
+  <meta name="description" content="Một lời chúc Giáng Sinh ấm áp dành cho bạn và những người thân yêu.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Giáng Sinh An Lành — Một mùa thật ấm áp">
+  <meta property="og:description" content="Gửi một lời chúc nhỏ, trao một niềm vui lớn. Chúc bạn Giáng Sinh an lành!">
+  <title>Giáng Sinh An Lành — Một mùa thật ấm áp</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --pine: #10251f;
+      --pine-deep: #0a1714;
+      --cream: #f5eedf;
+      --muted: #b8c5b8;
+      --gold: #e7c783;
+      --red: #bf5f50;
+      --line: rgba(245, 238, 223, .15);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 78% 14%, rgba(188, 119, 70, .14), transparent 30rem),
+        radial-gradient(ellipse at 12% 42%, rgba(61, 105, 79, .18), transparent 34rem),
+        linear-gradient(155deg, #142d25 0%, var(--pine) 48%, var(--pine-deep) 100%);
+      overflow-x: hidden;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    .page-shell { position: relative; isolation: isolate; overflow: hidden; }
+    .grain {
+      position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E");
+    }
+
+    .snowfall { position: absolute; inset: 0 0 auto; height: 100%; z-index: -1; overflow: hidden; pointer-events: none; }
+    .snowflake {
+      position: absolute; top: -1rem; color: rgba(255, 250, 235, .68); font-size: var(--size);
+      opacity: var(--opacity); animation: fall var(--duration) linear var(--delay) infinite;
+    }
+    @keyframes fall {
+      0% { transform: translate3d(0, -5vh, 0) rotate(0); }
+      100% { transform: translate3d(var(--drift), 110vh, 0) rotate(300deg); }
+    }
+
+    .site-header, main, .site-footer { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      min-height: 86px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; gap: 11px; align-items: center; text-decoration: none; font-size: .78rem; letter-spacing: .2em; font-weight: 800; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(231, 199, 131, .62); border-radius: 50%; color: var(--gold); font-size: 1rem; }
+    .nav-link { color: var(--muted); text-decoration: none; font-size: .88rem; transition: color .2s ease; }
+    .nav-link:hover, .nav-link:focus-visible { color: var(--gold); }
+
+    .hero {
+      min-height: min(710px, calc(100svh - 86px)); display: grid; grid-template-columns: 1.02fr .98fr;
+      align-items: center; gap: 36px; padding-block: 62px 76px;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 11px; color: var(--gold); font-size: .72rem; font-weight: 750; letter-spacing: .22em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 30px; height: 1px; background: var(--gold); }
+    h1 { margin: 22px 0 18px; max-width: 620px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.5rem, 8vw, 6.9rem); font-weight: 400; letter-spacing: -.065em; line-height: .94; }
+    h1 em { color: var(--gold); font-weight: 400; }
+    .hero-copy { max-width: 470px; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.1rem); line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 20px;
+      border: 1px solid transparent; border-radius: 999px; text-decoration: none; font-size: .87rem; font-weight: 750;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #18231c; background: var(--gold); }
+    .button-primary:hover { background: #f0d99f; }
+    .button-secondary { color: var(--cream); background: rgba(255,255,255,.035); border-color: var(--line); }
+    .button-secondary:hover { border-color: rgba(231, 199, 131, .55); }
+    .arrow { font-size: 1.1rem; }
+
+    .scene { position: relative; min-height: 490px; display: grid; place-items: center; }
+    .scene-halo { position: absolute; width: min(82%, 430px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(232, 196, 126, .13) 0%, rgba(232, 196, 126, .04) 45%, transparent 72%); }
+    .moon { position: absolute; top: 47px; right: 13%; width: 72px; aspect-ratio: 1; border-radius: 50%; background: #ead5a0; box-shadow: 0 0 50px rgba(234, 213, 160, .2); }
+    .moon::after { content: ""; position: absolute; width: 70px; height: 70px; border-radius: 50%; top: -10px; left: 17px; background: #142d25; }
+    .scene-sparkle { position: absolute; color: var(--gold); animation: twinkle 3s ease-in-out infinite; }
+    .sparkle-one { top: 18%; left: 16%; font-size: 1.1rem; }
+    .sparkle-two { top: 28%; right: 12%; font-size: .8rem; animation-delay: 1s; }
+    .sparkle-three { bottom: 25%; left: 10%; font-size: .8rem; animation-delay: 1.8s; }
+    @keyframes twinkle { 0%, 100% { opacity: .45; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.18); } }
+
+    .tree-wrap { position: relative; z-index: 1; width: min(360px, 78vw); margin-top: 10px; filter: drop-shadow(0 26px 28px rgba(0,0,0,.25)); }
+    .tree-svg { display: block; width: 100%; overflow: visible; }
+    .tree-light { animation: glow 2.5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+    .tree-light:nth-of-type(2n) { animation-delay: .9s; }
+    .tree-light:nth-of-type(3n) { animation-delay: 1.6s; }
+    @keyframes glow { from { opacity: .55; transform: scale(.9); } to { opacity: 1; transform: scale(1.16); } }
+    .ground { position: absolute; bottom: 35px; left: 6%; right: 6%; height: 1px; background: linear-gradient(90deg, transparent, rgba(231,199,131,.55), transparent); }
+    .gift { position: absolute; z-index: 2; bottom: 37px; width: 83px; height: 68px; border-radius: 3px; background: #a4483f; box-shadow: 0 13px 22px rgba(0,0,0,.2); }
+    .gift::before { content: ""; position: absolute; left: 36px; top: 0; bottom: 0; width: 11px; background: #e7c783; }
+    .gift::after { content: ""; position: absolute; top: -11px; left: -5px; right: -5px; height: 14px; border-radius: 3px; background: #c46050; }
+    .gift-a { left: 19%; transform: rotate(-7deg); }
+    .gift-b { right: 17%; bottom: 40px; width: 70px; height: 54px; background: #294a3a; transform: rotate(7deg); }
+    .gift-b::after { background: #37624b; }
+    .gift-b::before { left: 30px; }
+
+    .wish-section { padding: 76px 0 92px; border-top: 1px solid var(--line); }
+    .section-heading { max-width: 610px; margin: 0 auto 36px; text-align: center; }
+    .section-heading .eyebrow { justify-content: center; }
+    h2 { margin: 15px 0 13px; font: 400 clamp(2.3rem, 5vw, 3.8rem)/1.08 Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
+    .section-heading p { margin: 0; color: var(--muted); line-height: 1.7; }
+    .wish-card {
+      position: relative; max-width: 790px; margin: auto; padding: clamp(25px, 5vw, 48px); overflow: hidden;
+      border: 1px solid rgba(231, 199, 131, .23); border-radius: 22px;
+      background: linear-gradient(135deg, rgba(248,240,222,.08), rgba(248,240,222,.025));
+      box-shadow: 0 24px 70px rgba(0,0,0,.13);
+    }
+    .wish-card::before { content: "✳"; position: absolute; top: -32px; right: 16px; color: rgba(231,199,131,.1); font-size: 180px; line-height: 1; }
+    .wish-form { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+    .wish-input { min-width: 0; height: 50px; padding: 0 17px; color: var(--cream); background: rgba(4, 15, 12, .38); border: 1px solid var(--line); border-radius: 12px; outline: none; }
+    .wish-input::placeholder { color: #94a497; }
+    .wish-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(231,199,131,.12); }
+    .wish-result { position: relative; z-index: 1; margin: 23px 0 0; padding: 18px 20px; border-left: 2px solid var(--gold); color: var(--cream); background: rgba(5, 17, 13, .24); line-height: 1.75; }
+    .wish-result[hidden] { display: none; }
+    .wish-tools { display: flex; align-items: center; gap: 15px; margin-top: 15px; }
+    .copy-button { padding: 0; border: 0; color: var(--gold); background: transparent; font-size: .87rem; font-weight: 700; }
+    .copy-button:hover { text-decoration: underline; }
+    .copy-status { min-height: 1.3em; color: var(--muted); font-size: .8rem; }
+
+    .little-note { display: flex; align-items: center; justify-content: center; gap: 11px; padding: 0 0 36px; color: var(--muted); font-family: Georgia, "Times New Roman", serif; font-size: 1rem; font-style: italic; }
+    .little-note span { color: var(--red); font-style: normal; }
+    .site-footer { min-height: 75px; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-top: 1px solid var(--line); color: #96a697; font-size: .77rem; }
+    .footer-brand { color: var(--cream); letter-spacing: .14em; font-weight: 750; }
+
+    @media (max-width: 760px) {
+      .site-header, main, .site-footer { width: min(100% - 36px, 560px); }
+      .site-header { min-height: 70px; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 2px; padding-block: 67px 36px; }
+      .hero-copy { max-width: 500px; }
+      .scene { min-height: 390px; margin-top: 2px; }
+      .moon { top: 30px; right: 17%; width: 60px; }
+      .moon::after { width: 60px; height: 60px; }
+      .tree-wrap { width: min(300px, 74vw); }
+      .gift { bottom: 23px; }
+      .gift-b { bottom: 28px; }
+      .ground { bottom: 21px; }
+      .wish-section { padding: 62px 0 72px; }
+      .site-footer { padding-block: 19px; flex-wrap: wrap; }
+    }
+    @media (max-width: 480px) {
+      .nav-link { font-size: .78rem; }
+      .brand { font-size: .7rem; }
+      h1 { font-size: clamp(3.4rem, 16vw, 4.8rem); }
+      .hero-actions { gap: 10px; }
+      .button { padding-inline: 16px; }
+      .scene { min-height: 340px; }
+      .wish-form { grid-template-columns: 1fr; }
+      .wish-form .button { width: 100%; }
+      .little-note { font-size: .9rem; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#dau-trang" aria-label="Noel — về đầu trang">
+        <span class="brand-mark" aria-hidden="true">✳</span><span>NOEL, THƯƠNG MẾN</span>
+      </a>
+      <a class="nav-link" href="#loi-chuc">Gửi một lời chúc <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="dau-trang">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <div class="eyebrow">Một mùa ấm áp đang đến</div>
+          <h1 id="hero-title">Merry<br><em>Christmas</em></h1>
+          <p class="hero-copy">Mong mùa Giáng Sinh mang đến cho bạn thật nhiều bình yên, những cái ôm ấm áp và khoảnh khắc đẹp bên người thương.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#loi-chuc">Gửi lời chúc <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#loi-chuc">Dành tặng ai đó <span aria-hidden="true">♡</span></a>
+          </div>
+        </div>
+
+        <div class="scene" aria-label="Minh họa cây thông Giáng Sinh và những món quà">
+          <div class="scene-halo" aria-hidden="true"></div>
+          <div class="moon" aria-hidden="true"></div>
+          <span class="scene-sparkle sparkle-one" aria-hidden="true">✦</span>
+          <span class="scene-sparkle sparkle-two" aria-hidden="true">✧</span>
+          <span class="scene-sparkle sparkle-three" aria-hidden="true">✦</span>
+          <div class="tree-wrap">
+            <svg class="tree-svg" viewBox="0 0 360 420" role="img" aria-labelledby="tree-title tree-desc">
+              <title id="tree-title">Cây thông Noel lấp lánh</title>
+              <desc id="tree-desc">Cây thông xanh được trang trí bằng những quả châu vàng và ngôi sao trên đỉnh.</desc>
+              <defs>
+                <linearGradient id="leaf" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#527b58"/><stop offset=".5" stop-color="#28533e"/><stop offset="1" stop-color="#16362b"/></linearGradient>
+                <linearGradient id="trunk" x1="0" x2="1"><stop stop-color="#754b37"/><stop offset=".5" stop-color="#a46d47"/><stop offset="1" stop-color="#5a392c"/></linearGradient>
+              </defs>
+              <ellipse cx="180" cy="396" rx="117" ry="13" fill="#07130f" opacity=".43"/>
+              <path d="M180 37 L191 61 L218 65 L199 83 L204 109 L180 96 L156 109 L161 83 L142 65 L169 61 Z" fill="#e7c783"/>
+              <path d="M180 91 L112 189 L145 184 L91 258 L133 251 L69 329 Q180 359 291 329 L227 251 L269 258 L215 184 L248 189 Z" fill="url(#leaf)"/>
+              <path d="M180 112 L141 184 L158 181 L122 238 L158 230 L110 316 Q180 334 250 316 L202 230 L238 238 L202 181 L219 184 Z" fill="#63866a" opacity=".23"/>
+              <path d="M165 326 L195 326 L202 382 L158 382 Z" fill="url(#trunk)"/>
+              <path d="M153 383 Q180 372 207 383 L215 391 Q180 399 145 391 Z" fill="#d8c18e"/>
+              <path d="M112 183 Q180 200 248 183 M91 253 Q180 273 269 253 M70 324 Q180 348 290 324" fill="none" stroke="#d2b980" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+              <g fill="#e8c87f">
+                <circle class="tree-light" cx="178" cy="143" r="5"/><circle class="tree-light" cx="143" cy="204" r="5"/><circle class="tree-light" cx="214" cy="214" r="5"/>
+                <circle class="tree-light" cx="180" cy="239" r="5"/><circle class="tree-light" cx="113" cy="274" r="5"/><circle class="tree-light" cx="248" cy="283" r="5"/>
+                <circle class="tree-light" cx="179" cy="305" r="5"/><circle class="tree-light" cx="145" cy="326" r="5"/><circle class="tree-light" cx="218" cy="326" r="5"/>
+              </g>
+              <g fill="#bd6653">
+                <circle cx="206" cy="162" r="8"/><circle cx="173" cy="192" r="8"/><circle cx="229" cy="257" r="8"/><circle cx="145" cy="289" r="8"/><circle cx="196" cy="288" r="8"/>
+              </g>
+              <g fill="#e7c783"><circle cx="145" cy="162" r="3"/><circle cx="230" cy="190" r="3"/><circle cx="103" cy="303" r="3"/><circle cx="260" cy="306" r="3"/></g>
+            </svg>
+          </div>
+          <div class="gift gift-a" aria-hidden="true"></div>
+          <div class="gift gift-b" aria-hidden="true"></div>
+          <div class="ground" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="wish-section" id="loi-chuc" aria-labelledby="wish-title">
+        <div class="section-heading">
+          <div class="eyebrow">Trao đi điều tử tế</div>
+          <h2 id="wish-title">Một lời chúc,<br>một niềm vui</h2>
+          <p>Điền tên người bạn thương, trang sẽ viết giúp bạn một lời chúc nhỏ để gửi đi.</p>
+        </div>
+
+        <div class="wish-card">
+          <form class="wish-form" id="wish-form">
+            <label for="recipient" class="visually-hidden">Tên người nhận lời chúc</label>
+            <input class="wish-input" id="recipient" name="recipient" maxlength="48" autocomplete="off" placeholder="Tên người bạn muốn chúc…" required>
+            <button class="button button-primary" type="submit">Viết lời chúc <span aria-hidden="true">✦</span></button>
+          </form>
+          <p class="wish-result" id="wish-result" aria-live="polite" hidden></p>
+          <div class="wish-tools" id="wish-tools" hidden>
+            <button class="copy-button" id="copy-wish" type="button">Sao chép lời chúc</button>
+            <span class="copy-status" id="copy-status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="little-note"><span aria-hidden="true">♥</span> Chúc bạn một mùa Noel thật dịu dàng.</div>
+    </main>
+
+    <footer class="site-footer">
+      <span class="footer-brand">NOEL, THƯƠNG MẾN</span>
+      <span>Được làm bằng một chút phép màu <span aria-hidden="true">✦</span></span>
+      <span>© <span id="year"></span></span>
+    </footer>
+  </div>
+
+  <style>
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  </style>
+  <script>
+    (() => {
+      const snow = document.getElementById('snowfall');
+      const flakeCount = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 32;
+      for (let i = 0; i < flakeCount; i += 1) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = i % 4 === 0 ? '✧' : '·';
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.setProperty('--size', `${8 + Math.random() * 14}px`);
+        flake.style.setProperty('--opacity', `${0.25 + Math.random() * 0.65}`);
+        flake.style.setProperty('--duration', `${9 + Math.random() * 15}s`);
+        flake.style.setProperty('--delay', `${-Math.random() * 20}s`);
+        flake.style.setProperty('--drift', `${Math.round(Math.random() * 100 - 50)}px`);
+        snow.appendChild(flake);
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const form = document.getElementById('wish-form');
+      const input = document.getElementById('recipient');
+      const result = document.getElementById('wish-result');
+      const tools = document.getElementById('wish-tools');
+      const status = document.getElementById('copy-status');
+      let currentWish = '';
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const name = input.value.trim();
+        if (!name) { input.focus(); return; }
+        currentWish = `Giáng Sinh an lành nhé, ${name}! Chúc bạn luôn bình yên, ấm áp và có thật nhiều niềm vui bên những người mình yêu thương. Mong mọi điều tốt đẹp sẽ tìm đến bạn trong năm mới. ✨`;
+        result.textContent = currentWish;
+        result.hidden = false;
+        tools.hidden = false;
+        status.textContent = '';
+      });
+
+      document.getElementById('copy-wish').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(currentWish);
+          status.textContent = 'Đã sao chép lời chúc!';
+        } catch {
+          status.textContent = 'Không sao chép được tự động. Bạn có thể chọn và sao chép lời chúc phía trên.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
